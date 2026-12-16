@@ -1,0 +1,14 @@
+node_modules/
+.yarn/cache/
+.medusa/
+.git/
+.next/
+coverage/
+*.log
+*.backup
+
+# Keep secrets outside Docker images
+.env
+.env.*
+!.env.example
+!.env.template

@@ -1,0 +1,22 @@
+# Node dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Environment files
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Medusa generated files
+.medusa/
+
+# Logs
+*.log.DS_Store
+.agents/ 
+
+# Local backup files
+*.backup

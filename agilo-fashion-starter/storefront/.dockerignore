@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.git/
+coverage/
+*.log
+*.backup
+
+# Keep secrets outside Docker images
+.env
+.env.*
+!.env.example
+!.env.template
