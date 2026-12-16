@@ -40,3 +40,11 @@ Thumbs.db
 # Generated and OS files
 **/.DS_Store
 **/.yarn/install-state.gz
+
+# Extra safety
+*.tfvars
+*.pem
+*.key
+*.bak
+*.sql
+**/.DS_Store

@@ -12,7 +12,7 @@ const isMedusaCloud = Boolean(process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE);
 module.exports = defineConfig({
   admin: {
     backendUrl:
-      process.env.BACKEND_URL ?? "https://sofa-society-starter.medusajs.app",
+      process.env.BACKEND_URL ?? "http://localhost:9000",
     storefrontUrl: process.env.STOREFRONT_URL,
   },
   projectConfig: {

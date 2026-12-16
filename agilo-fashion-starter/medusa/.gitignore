@@ -29,3 +29,7 @@ build
 
 # Ignore local backup files
 *.backup
+
+# Always ignore macOS metadata files
+**/.DS_Store
+
