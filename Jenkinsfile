@@ -17,16 +17,16 @@ pipeline {
         }
 
         stage('Medusa Backend Build') {
-            steps {
-                sh '''
-                    docker run --rm \
-                    -v "$WORKSPACE/agilo-fashion-starter/medusa:/app" \
-                    -w /app \
-                    node:24-bookworm-slim \
-                    bash -c "corepack enable && yarn install && yarn build"
-                '''
-            }
-        }
+  steps {
+    sh '''
+      docker run --rm --volumes-from devsecops-jenkins \
+        --user $(id -u):$(id -g) -e HOME=/tmp \
+        -w "$WORKSPACE/agilo-fashion-starter/medusa" \
+        node:24-bookworm-slim \
+        bash -c "corepack yarn install && corepack yarn build"
+    '''
+  }
+}
 
         stage('Pipeline Success') {
             steps {
