@@ -52,6 +52,19 @@ stage('Dependency Audit') {
     }
   }
 }
+stage('Terraform Security Scan') {
+  steps {
+    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+      sh '''
+        docker run --rm --volumes-from devsecops-jenkins \
+          --user $(id -u):$(id -g) -e HOME=/tmp \
+          -w "$WORKSPACE" \
+          aquasec/trivy:latest \
+          config --severity HIGH,CRITICAL --exit-code 1 ./terraform
+      '''
+    }
+  }
+}
         stage('Pipeline Success') {
             steps {
                 echo 'Jenkins and Docker integration successful!'
