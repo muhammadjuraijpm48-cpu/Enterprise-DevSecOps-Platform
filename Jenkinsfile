@@ -67,6 +67,24 @@ stage('Terraform Security Scan') {
   }
 }
         stage('Pipeline Success') {
+            stage('Storefront Build') {
+  steps {
+    sh '''
+      docker run --rm --volumes-from devsecops-jenkins \
+        --user $(id -u):$(id -g) \
+        -e HOME=/tmp \
+        -e YARN_CACHE_FOLDER=/var/jenkins_home/.yarn-cache-storefront \
+        -e NEXT_TELEMETRY_DISABLED=1 \
+        -e NEXT_PUBLIC_MEDUSA_BACKEND_URL=http://localhost:9000 \
+        -e NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_dummy_for_ci \
+        -e NEXT_PUBLIC_BASE_URL=http://localhost:8000 \
+        -e NEXT_PUBLIC_DEFAULT_REGION=us \
+        -w "$WORKSPACE/agilo-fashion-starter/storefront" \
+        node:24-bookworm-slim \
+        bash -c "corepack yarn install && corepack yarn build"
+    '''
+  }
+}
             steps {
                 echo 'Jenkins and Docker integration successful!'
             }
