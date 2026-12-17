@@ -66,7 +66,6 @@ stage('Terraform Security Scan') {
     }
   }
 }
-        stage('Pipeline Success') {
             stage('Storefront Build') {
   steps {
     sh '''
@@ -85,6 +84,7 @@ stage('Terraform Security Scan') {
     '''
   }
 }
+           stage('Pipeline Success') {
             steps {
                 echo 'Jenkins and Docker integration successful!'
             }
