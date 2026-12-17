@@ -15,7 +15,19 @@ pipeline {
                 sh 'docker ps'
             }
         }
-
+stage('Secret Scan (Gitleaks)') {
+  steps {
+    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+      sh '''
+        docker run --rm --volumes-from devsecops-jenkins \
+          --user $(id -u):$(id -g) \
+          -w "$WORKSPACE" \
+          zricethezav/gitleaks:latest \
+          detect --source . --redact --verbose
+      '''
+    }
+  }
+}
         stage('Medusa Backend Build') {
   steps {
     sh '''
@@ -27,7 +39,19 @@ pipeline {
     '''
   }
 }
-
+stage('Dependency Audit') {
+  steps {
+    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+      sh '''
+        docker run --rm --volumes-from devsecops-jenkins \
+          --user $(id -u):$(id -g) -e HOME=/tmp \
+          -w "$WORKSPACE/agilo-fashion-starter/medusa" \
+          node:24-bookworm-slim \
+          bash -c "corepack yarn npm audit --severity high"
+      '''
+    }
+  }
+}
         stage('Pipeline Success') {
             steps {
                 echo 'Jenkins and Docker integration successful!'
