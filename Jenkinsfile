@@ -33,6 +33,7 @@ stage('Secret Scan (Gitleaks)') {
     sh '''
       docker run --rm --volumes-from devsecops-jenkins \
         --user $(id -u):$(id -g) -e HOME=/tmp \
+        -e YARN_GLOBAL_FOLDER=/var/jenkins_home/.yarn-global \
         -w "$WORKSPACE/agilo-fashion-starter/medusa" \
         node:24-bookworm-slim \
         bash -c "corepack yarn install && corepack yarn build"
