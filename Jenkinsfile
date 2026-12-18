@@ -55,7 +55,7 @@ stage('Dependency Audit') {
 }
 stage('Terraform Security Scan') {
   steps {
-    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
       sh '''
         docker run --rm --volumes-from devsecops-jenkins \
           --user $(id -u):$(id -g) -e HOME=/tmp \
@@ -66,6 +66,22 @@ stage('Terraform Security Scan') {
     }
   }
 }
+stage('Storefront Dependency Scan') {
+  steps {
+    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+      sh '''
+        docker run --rm --volumes-from devsecops-jenkins \
+          --user $(id -u):$(id -g) -e HOME=/tmp \
+          -e TRIVY_CACHE_DIR=/var/jenkins_home/.trivy-cache \
+          -w "$WORKSPACE" \
+          aquasec/trivy:latest \
+          fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 \
+          agilo-fashion-starter/storefront/yarn.lock
+      '''
+    }
+  }
+}
+
   stage('Storefront Build') {
   steps {
     withCredentials([string(credentialsId: 'medusa-publishable-key', variable: 'MEDUSA_PK')]) {
