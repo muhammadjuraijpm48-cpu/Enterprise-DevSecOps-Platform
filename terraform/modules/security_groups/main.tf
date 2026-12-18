@@ -1,3 +1,7 @@
+data "aws_vpc" "selected" {
+  id = var.vpc_id
+}
+
 resource "aws_security_group" "alb" {
   name        = "enterprise-devsecops-alb-sg"
   description = "Allow public HTTP and HTTPS traffic"
@@ -20,10 +24,11 @@ resource "aws_security_group" "alb" {
   }
 
   egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+    description = "Forward traffic to application instances inside the VPC"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = [data.aws_vpc.selected.cidr_block]
   }
 
   tags = {
@@ -44,10 +49,14 @@ resource "aws_security_group" "app" {
     security_groups = [aws_security_group.alb.id]
   }
 
+  # Accepted risk: HTTPS only, needed for image pulls and package updates.
+  # Revisit when NAT or VPC endpoints replace direct internet access.
   egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    description = "HTTPS to the internet for image pulls and package updates"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    #trivy:ignore:AVD-AWS-0104
     cidr_blocks = ["0.0.0.0/0"]
   }
 
@@ -77,10 +86,13 @@ resource "aws_security_group" "jenkins" {
     cidr_blocks = [var.admin_cidr]
   }
 
+  # Accepted risk: HTTPS only, needed for GitHub, Docker Hub and plugin updates.
   egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    description = "HTTPS to GitHub, Docker Hub and Jenkins plugin servers"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    #trivy:ignore:AVD-AWS-0104
     cidr_blocks = ["0.0.0.0/0"]
   }
 
@@ -102,10 +114,13 @@ resource "aws_security_group" "monitoring" {
     cidr_blocks = [var.admin_cidr]
   }
 
+  # Accepted risk: HTTPS only, needed for image pulls and Grafana plugin updates.
   egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    description = "HTTPS to the internet for image pulls and plugin updates"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    #trivy:ignore:AVD-AWS-0104
     cidr_blocks = ["0.0.0.0/0"]
   }
 
