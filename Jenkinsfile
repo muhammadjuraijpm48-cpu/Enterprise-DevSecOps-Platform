@@ -68,7 +68,7 @@ stage('Terraform Security Scan') {
 }
 stage('Storefront Dependency Scan') {
   steps {
-    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
       sh '''
         docker run --rm --volumes-from devsecops-jenkins \
           --user $(id -u):$(id -g) -e HOME=/tmp \
