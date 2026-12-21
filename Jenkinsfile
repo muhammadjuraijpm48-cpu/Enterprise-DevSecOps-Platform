@@ -109,8 +109,8 @@ stage('Docker Image Build') {
     withCredentials([string(credentialsId: 'medusa-publishable-key', variable: 'MEDUSA_PK')]) {
       sh '''
         export DOCKER_BUILDKIT=0
-        docker build -t enterprise-devsecops/medusa:ci agilo-fashion-starter/medusa
-        docker build \
+        docker build --pull -t enterprise-devsecops/medusa:ci agilo-fashion-starter/medusa
+        docker build --pull \
           --network container:sofa-medusa-backend \
           --build-arg NEXT_PUBLIC_MEDUSA_BACKEND_URL=http://localhost:9000 \
           --build-arg NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY="$MEDUSA_PK" \

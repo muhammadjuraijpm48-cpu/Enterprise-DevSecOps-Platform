@@ -21,6 +21,9 @@ RUN yarn build
 RUN mkdir -p ./public/admin && \
     cp -a ./.medusa/server/public/admin/. ./public/admin/
 
+# Apply Debian security updates
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 EXPOSE 9000
 
 CMD ["yarn", "start"]

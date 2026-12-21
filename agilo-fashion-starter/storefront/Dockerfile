@@ -32,6 +32,9 @@ ENV NEXT_PUBLIC_MEDUSA_BACKEND_URL=$NEXT_PUBLIC_MEDUSA_BACKEND_URL \
 # Build Next.js application
 RUN yarn build
 
+# Apply Debian security updates
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 # Storefront port
 EXPOSE 8000
 
