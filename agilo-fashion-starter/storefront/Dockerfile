@@ -35,6 +35,9 @@ RUN yarn build
 # Apply Debian security updates
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
+# Remove bundled npm (not needed, app uses Yarn)
+RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+
 # Storefront port
 EXPOSE 8000
 
