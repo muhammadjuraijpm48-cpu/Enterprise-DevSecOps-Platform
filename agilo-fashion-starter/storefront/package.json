@@ -17,7 +17,10 @@
     "test-e2e": "playwright test e2e"
   },
   "resolutions": {
-    "webpack": "^5"
+    "webpack": "^5",
+    "cross-spawn": "^7.1.1",
+    "postcss": "^8.5.18",
+    "serialize-javascript": "^7.0.3"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -69,5 +72,8 @@
   "packageManager": "yarn@1.22.19",
   "engines": {
     "node": ">=24"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2"
   }
 }

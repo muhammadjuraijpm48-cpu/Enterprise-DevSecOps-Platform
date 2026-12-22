@@ -13,7 +13,7 @@ RUN corepack prepare yarn@1.22.19 --activate
 COPY package.json yarn.lock ./
 
 # Install dependencies
-RUN yarn install --frozen-lockfile
+RUN yarn install --frozen-lockfile && yarn cache clean
 
 # Copy storefront source code
 COPY . .

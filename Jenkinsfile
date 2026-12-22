@@ -60,7 +60,7 @@ stage('Terraform Security Scan') {
         docker run --rm --volumes-from devsecops-jenkins \
           --user $(id -u):$(id -g) -e HOME=/tmp \
           -w "$WORKSPACE" \
-          aquasec/trivy:latest \
+          aquasec/trivy:0.69.3 \
           config --severity HIGH,CRITICAL --exit-code 1 ./terraform
       '''
     }
@@ -74,7 +74,7 @@ stage('Storefront Dependency Scan') {
           --user $(id -u):$(id -g) -e HOME=/tmp \
           -e TRIVY_CACHE_DIR=/var/jenkins_home/.trivy-cache \
           -w "$WORKSPACE" \
-          aquasec/trivy:latest \
+          aquasec/trivy:0.69.3 \
           fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 \
           agilo-fashion-starter/storefront/yarn.lock
       '''
@@ -134,7 +134,7 @@ stage('Docker Image Scan') {
             --user $(id -u):$(id -g) -e HOME=/tmp \
             -e TRIVY_CACHE_DIR=/var/jenkins_home/.trivy-cache \
             -w "$WORKSPACE" \
-            aquasec/trivy:latest \
+            aquasec/trivy:0.69.3 \
             image --input "$img-image.tar" --scanners vuln \
             --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 || RC=1
           rm -f "$WORKSPACE/$img-image.tar"
