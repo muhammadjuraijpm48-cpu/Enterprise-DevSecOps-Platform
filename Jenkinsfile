@@ -17,7 +17,6 @@ pipeline {
         }
 stage('Secret Scan (Gitleaks)') {
   steps {
-    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
       sh '''
         docker run --rm --volumes-from devsecops-jenkins \
           --user $(id -u):$(id -g) \
@@ -25,7 +24,6 @@ stage('Secret Scan (Gitleaks)') {
           zricethezav/gitleaks:latest \
           detect --source . --redact --verbose
       '''
-    }
   }
 }
         stage('Medusa Backend Build') {
@@ -42,7 +40,6 @@ stage('Secret Scan (Gitleaks)') {
 }
 stage('Dependency Audit') {
   steps {
-    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
       sh '''
         docker run --rm --volumes-from devsecops-jenkins \
           --user $(id -u):$(id -g) -e HOME=/tmp \
@@ -50,7 +47,6 @@ stage('Dependency Audit') {
           node:24-bookworm-slim \
           bash -c "corepack yarn npm audit --severity high"
       '''
-    }
   }
 }
 stage('Terraform Security Scan') {
@@ -68,7 +64,6 @@ stage('Terraform Security Scan') {
 }
 stage('Storefront Dependency Scan') {
   steps {
-    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
       sh '''
         docker run --rm --volumes-from devsecops-jenkins \
           --user $(id -u):$(id -g) -e HOME=/tmp \
@@ -78,7 +73,6 @@ stage('Storefront Dependency Scan') {
           fs --scanners vuln --severity HIGH,CRITICAL --exit-code 1 \
           agilo-fashion-starter/storefront/yarn.lock
       '''
-    }
   }
 }
 
