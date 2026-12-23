@@ -40,6 +40,17 @@ resource "aws_security_group" "demo" {
     }
   }
 
+  dynamic "egress" {
+    for_each = [9000, 9090]
+    content {
+      description = "Server to its own public address"
+      from_port   = egress.value
+      to_port     = egress.value
+      protocol    = "tcp"
+      cidr_blocks = ["${aws_eip.app.public_ip}/32"]
+    }
+  }
+
   egress {
     description = "HTTP for Debian package updates"
     from_port   = 80
