@@ -30,14 +30,23 @@ resource "aws_security_group" "demo" {
   vpc_id      = module.vpc.vpc_id
 
   dynamic "ingress" {
-    for_each = [8000, 9000]
+    for_each = [8000, 9000, 9090]
     content {
       description = "Application port from administrator"
       from_port   = ingress.value
       to_port     = ingress.value
       protocol    = "tcp"
-      cidr_blocks = [var.admin_cidr]
+      cidr_blocks = [var.admin_cidr, "${aws_eip.app.public_ip}/32"]
     }
+  }
+
+  egress {
+    description = "HTTP for Debian package updates"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    #trivy:ignore:AVD-AWS-0104
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   egress {
@@ -79,7 +88,6 @@ resource "aws_instance" "app" {
 
 resource "aws_eip" "app" {
   domain   = "vpc"
-  instance = aws_instance.app.id
 }
 
 output "app_server_ip" {
@@ -88,4 +96,8 @@ output "app_server_ip" {
 
 output "app_server_id" {
   value = aws_instance.app.id
+}
+resource "aws_eip_association" "app" {
+  instance_id   = aws_instance.app.id
+  allocation_id = aws_eip.app.id
 }
