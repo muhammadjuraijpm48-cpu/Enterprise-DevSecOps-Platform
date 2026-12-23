@@ -21,7 +21,7 @@ stage('Secret Scan (Gitleaks)') {
         docker run --rm --volumes-from devsecops-jenkins \
           --user $(id -u):$(id -g) \
           -w "$WORKSPACE" \
-          zricethezav/gitleaks:latest \
+          zricethezav/gitleaks:v8.30.1 \
           detect --source . --redact --verbose
       '''
   }
