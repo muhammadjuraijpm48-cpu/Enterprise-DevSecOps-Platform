@@ -125,7 +125,6 @@ stage('Docker Image Build') {
 
 stage('Docker Image Scan') {
   steps {
-    catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
       sh '''
         RC=0
         for img in medusa storefront; do
@@ -141,7 +140,6 @@ stage('Docker Image Scan') {
         done
         exit $RC
       '''
-    }
   }
 }
 
