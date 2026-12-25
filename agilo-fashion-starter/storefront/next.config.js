@@ -13,6 +13,7 @@ const nextConfig = {
   },
   images: {
     remotePatterns: [
+      { protocol: "http", hostname: "34.200.78.196", port: "9090" },
       {
         protocol: "http",
         hostname: "localhost",
