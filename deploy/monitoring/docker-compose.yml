@@ -1,0 +1,31 @@
+name: monitoring
+services:
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    restart: unless-stopped
+    volumes: ["./prometheus.yml:/etc/prometheus/prometheus.yml:ro", "promdata:/prometheus"]
+  node-exporter:
+    image: prom/node-exporter:v1.9.1
+    restart: unless-stopped
+    command: ["--path.rootfs=/host"]
+    pid: host
+    volumes: ["/:/host:ro,rslave"]
+  loki:
+    image: grafana/loki:3.6.24
+    restart: unless-stopped
+    volumes: ["lokidata:/loki"]
+  alloy:
+    image: grafana/alloy:v1.23.0
+    restart: unless-stopped
+    volumes: ["./config.alloy:/etc/alloy/config.alloy:ro", "/var/run/docker.sock:/var/run/docker.sock:ro"]
+  grafana:
+    image: grafana/grafana:13.4.0
+    restart: unless-stopped
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?set a password}
+    volumes: ["./datasources.yml:/etc/grafana/provisioning/datasources/ds.yml:ro", "grafanadata:/var/lib/grafana"]
+volumes:
+  promdata:
+  lokidata:
+  grafanadata:
