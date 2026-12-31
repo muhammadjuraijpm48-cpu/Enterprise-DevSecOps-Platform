@@ -1,38 +1,16 @@
 # Enterprise DevSecOps Cloud Platform on AWS
 
-## Project Overview
+A furniture e-commerce application (Next.js and Medusa) with a security-checked Jenkins pipeline, deployed on AWS.
 
-An automated DevSecOps platform on AWS integrating Infrastructure as Code, CI/CD automation, security scanning, containerization, Kubernetes deployment, and monitoring.
+## What is implemented
+- Jenkins CI pipeline that fails on security gate findings
+- Secret scanning (Gitleaks) and vulnerability and Terraform scanning (Trivy, Yarn audit)
+- AWS networking and an EC2 server created with Terraform
+- Deployment with Docker Compose: storefront, backend, PostgreSQL, Redis, object storage
+- Monitoring with Prometheus, Loki and Grafana
 
-## Project Objectives
+## Deployment
+Deployment to AWS is currently manual. The demo uses HTTP and is restricted to the administrator's IP.
 
-- Automate cloud infrastructure provisioning.
-- Implement a secure CI/CD pipeline.
-- Integrate automated security scanning.
-- Deploy containerized applications on Kubernetes.
-- Monitor application and infrastructure performance.
-
-## Technologies
-
-- AWS
-- Terraform
-- Ansible
-- Jenkins
-- GitHub
-- Gitleaks
-- SonarQube
-- OWASP Dependency-Check
-- Trivy
-- Docker
-- Amazon ECR
-- Amazon EKS
-- Kubernetes
-- Helm
-- Argo CD
-- Prometheus
-- Grafana
-- Loki
-
-## Project Status
-
-Initial project setup completed.
+## Planned improvements
+Automated deployment, HTTPS and monitoring alerts.
