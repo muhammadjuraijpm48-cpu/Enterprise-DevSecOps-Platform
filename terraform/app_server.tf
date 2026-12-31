@@ -30,7 +30,7 @@ resource "aws_security_group" "demo" {
   vpc_id      = module.vpc.vpc_id
 
   dynamic "ingress" {
-    for_each = [8000, 9000, 9090]
+    for_each = [8000, 9000, 9090, 3000]
     content {
       description = "Application port from administrator"
       from_port   = ingress.value
